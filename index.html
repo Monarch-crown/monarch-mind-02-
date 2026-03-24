@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monarch Mind turns notes into clarity with instant capture, visual lessons, revision tools, and calm AI assistance.">
+  <meta name="theme-color" content="#d46c4e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Monarch Mind">
+  <title>Monarch Mind</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MM</div>
+        <div>
+          <p class="eyebrow">Chaos to clarity</p>
+          <h1>Monarch Mind</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-button" id="themeModeButton" type="button">Theme: Auto</button>
+        <button class="pill-button" id="offlineToggle" type="button">Checking...</button>
+        <button class="icon-button" id="settingsToggle" type="button" aria-label="Open settings">+</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="main-panel">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">Intelligent dashboard</p>
+            <h2>Open fast. Think clearly. Turn notes into understanding.</h2>
+            <p>
+              Capture instantly, organize automatically, and move from raw notes to lessons,
+              revision, and calm decision making.
+            </p>
+          </div>
+
+          <label class="search-bar" for="searchInput">
+            <span class="search-icon">Q</span>
+            <input id="searchInput" type="search" placeholder="Search notes, formulas, essays, topics...">
+          </label>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel recent-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Home</p>
+                <h3>Recent notes</h3>
+              </div>
+              <button class="ghost-button" id="viewAllButton" type="button">Clear filter</button>
+            </div>
+            <div class="recent-notes" id="recentNotes"></div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="panel smart-folder-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Auto-organized</p>
+                  <h3>Smart folders</h3>
+                </div>
+              </div>
+              <div class="smart-folders" id="smartFolders"></div>
+            </section>
+
+            <section class="panel student-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Student mode</p>
+                  <h3>Revision pulse</h3>
+                </div>
+                <label class="toggle">
+                  <input id="studentModeToggle" type="checkbox" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="progress-card">
+                <div>
+                  <p class="muted-label">Reviewed this week</p>
+                  <strong id="progressLabel">68%</strong>
+                </div>
+                <div class="progress-bar">
+                  <span id="progressBar"></span>
+                </div>
+              </div>
+              <div class="flashcards" id="flashcards"></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="workspace-grid">
+          <section class="panel editor-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Living note</p>
+                <h3>Editor</h3>
+              </div>
+              <div class="toolbar">
+                <button class="tool-button active" type="button">Text</button>
+                <button class="tool-button" type="button">Voice</button>
+                <button class="tool-button" type="button">Camera</button>
+                <button class="tool-button ai-button" id="aiToggle" type="button">AI</button>
+              </div>
+            </div>
+
+            <div class="editor-surface">
+              <input class="title-input" id="noteTitle" type="text" placeholder="Untitled note">
+              <textarea class="note-input" id="noteBody" placeholder="Start writing. Use [[Note Title]] to link ideas together."></textarea>
+            </div>
+
+            <div class="note-insights">
+              <section class="insight-block">
+                <div class="insight-heading">
+                  <p class="eyebrow">Linking system</p>
+                  <strong>Connected notes</strong>
+                </div>
+                <div class="chip-list" id="linkedNotes"></div>
+              </section>
+              <section class="insight-block">
+                <div class="insight-heading">
+                  <p class="eyebrow">Visual preview</p>
+                  <strong>Lesson breakdown</strong>
+                </div>
+                <div class="lesson-outline" id="lessonOutline"></div>
+              </section>
+            </div>
+
+            <div class="editor-footer">
+              <button class="ghost-button" id="visualLessonToggle" type="button">Visual lesson</button>
+              <button class="ghost-button" id="panicModeToggle" type="button">3 AM mode</button>
+              <p id="editorStatus">Autosaving locally. AI ready when connected.</p>
+            </div>
+          </section>
+
+          <section class="panel graph-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Second brain</p>
+                <h3>Graph view</h3>
+              </div>
+              <button class="ghost-button" id="focusGraphButton" type="button">Focus links</button>
+            </div>
+
+            <div class="graph-surface" id="graphSurface"></div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="utility-panel hidden" id="settingsPanel">
+        <section class="panel settings-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Trust and control</p>
+              <h3>Settings</h3>
+            </div>
+          </div>
+
+          <div class="settings-stack">
+            <div class="setting-row">
+              <div>
+                <strong>Theme behavior</strong>
+                <p>Follow time of day or force a preferred mode.</p>
+              </div>
+              <button class="pill-button" id="themePreferenceButton" type="button">Auto</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>Sync status</strong>
+                <p id="syncStatus">Local first. Safe to use offline.</p>
+              </div>
+              <span class="status-badge">Stable</span>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>Bring your own AI</strong>
+                <p>Hidden until you choose to connect a provider.</p>
+              </div>
+              <label class="toggle">
+                <input id="byokToggle" type="checkbox">
+                <span>Show</span>
+              </label>
+            </div>
+
+            <label class="api-key-field hidden" id="apiKeyField">
+              <span>API key</span>
+              <input type="password" placeholder="Paste key only if you want external AI">
+            </label>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <button class="fab" id="newNoteButton" type="button" aria-label="Create new note">+</button>
+  </div>
+
+  <section class="sheet hidden" id="aiSheet" aria-label="AI actions">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <p class="eyebrow">Contextual assistant</p>
+        <h3>Use AI gently</h3>
+      </div>
+      <button class="icon-button" id="closeAiSheet" type="button" aria-label="Close AI sheet">x</button>
+    </div>
+    <div class="ai-status" id="aiStatus"></div>
+    <div class="ai-actions" id="aiActions"></div>
+  </section>
+
+  <section class="modal hidden" id="lessonModal" aria-label="Visual lesson">
+    <div class="modal-card lesson-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Visual lesson</p>
+          <h3 id="lessonTitle">Wave Equation in motion</h3>
+        </div>
+        <button class="icon-button" id="closeLessonModal" type="button" aria-label="Close lesson">x</button>
+      </div>
+
+      <div class="lesson-viewer">
+        <button class="arrow-button" id="lessonPrev" type="button" aria-label="Previous slide">&lt;</button>
+        <article class="lesson-slide" id="lessonSlide"></article>
+        <button class="arrow-button" id="lessonNext" type="button" aria-label="Next slide">&gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="modal hidden panic-mode" id="panicModal" aria-label="3 AM mode">
+    <div class="modal-card panic-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">3 AM mode</p>
+          <h3>Crash plan builder</h3>
+        </div>
+        <button class="icon-button" id="closePanicModal" type="button" aria-label="Close 3 AM mode">x</button>
+      </div>
+
+      <div class="panic-layout">
+        <div class="panic-form">
+          <label>
+            <span>Exam time</span>
+            <input id="examTimeInput" type="time" value="09:00">
+          </label>
+          <label>
+            <span>Topics left</span>
+            <textarea id="panicTopicsInput">Wave equation
+Electromagnetism formulas
+Essay conclusion
+Past paper review</textarea>
+          </label>
+          <button class="primary-button" id="generatePlanButton" type="button">Generate calm crash plan</button>
+        </div>
+
+        <div class="panic-output">
+          <div class="countdown-card">
+            <p class="muted-label">Countdown</p>
+            <strong id="countdownLabel">6h 00m</strong>
+          </div>
+          <div class="plan-steps" id="panicPlan"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

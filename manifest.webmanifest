@@ -1,0 +1,134 @@
+{
+    "id":  "./",
+    "name":  "Monarch Mind",
+    "short_name":  "Monarch",
+    "description":  "A calm note-taking workspace that turns writing into understanding.",
+    "start_url":  "./index.html",
+    "scope":  "./",
+    "display":  "standalone",
+    "display_override":  [
+                             "window-controls-overlay",
+                             "tabbed",
+                             "standalone",
+                             "browser"
+                         ],
+    "background_color":  "#f4efe6",
+    "theme_color":  "#d46c4e",
+    "orientation":  "portrait-primary",
+    "lang":  "en-US",
+    "dir":  "ltr",
+    "categories":  [
+                       "productivity",
+                       "education",
+                       "utilities"
+                   ],
+    "related_applications":  [
+
+                             ],
+    "prefer_related_applications":  false,
+    "launch_handler":  {
+                           "client_mode":  [
+                                               "focus-existing",
+                                               "auto"
+                                           ]
+                       },
+    "note_taking":  {
+                        "new_note_url":  "./index.html?action=new-note"
+                    },
+    "shortcuts":  [
+                      {
+                          "name":  "New note",
+                          "short_name":  "New",
+                          "description":  "Open Monarch Mind ready for instant capture.",
+                          "url":  "./index.html?action=new-note",
+                          "icons":  [
+                                        {
+                                            "src":  "./assets/icon.svg",
+                                            "sizes":  "512x512",
+                                            "type":  "image/svg+xml"
+                                        }
+                                    ]
+                      },
+                      {
+                          "name":  "3 AM mode",
+                          "short_name":  "Crash plan",
+                          "description":  "Jump straight into exam triage mode.",
+                          "url":  "./index.html?action=panic-mode",
+                          "icons":  [
+                                        {
+                                            "src":  "./assets/icon-maskable.svg",
+                                            "sizes":  "512x512",
+                                            "type":  "image/svg+xml"
+                                        }
+                                    ]
+                      }
+                  ],
+    "file_handlers":  [
+                          {
+                              "action":  "./index.html?action=open-file",
+                              "accept":  {
+                                             "text/plain":  [
+                                                                ".txt"
+                                                            ],
+                                             "text/markdown":  [
+                                                                   ".md",
+                                                                   ".markdown"
+                                                               ]
+                                         }
+                          }
+                      ],
+    "protocol_handlers":  [
+                              {
+                                  "protocol":  "web+monarch",
+                                  "url":  "./index.html?protocol=%s"
+                              }
+                          ],
+    "share_target":  {
+                         "action":  "./index.html",
+                         "method":  "GET",
+                         "enctype":  "application/x-www-form-urlencoded",
+                         "params":  {
+                                        "title":  "share-title",
+                                        "text":  "share-text",
+                                        "url":  "share-url"
+                                    }
+                     },
+    "edge_side_panel":  {
+
+                        },
+    "scope_extensions":  [
+
+                         ],
+    "screenshots":  [
+                        {
+                            "src":  "./assets/screenshot-home.svg",
+                            "sizes":  "1280x720",
+                            "type":  "image/svg+xml",
+                            "form_factor":  "wide",
+                            "label":  "Home dashboard with recent notes, smart folders, and editor."
+                        },
+                        {
+                            "src":  "./assets/screenshot-study.svg",
+                            "sizes":  "720x1280",
+                            "type":  "image/svg+xml",
+                            "label":  "Focused study layout with visual lessons and calm revision tools."
+                        }
+                    ],
+    "icons":  [
+                  {
+                      "src":  "./assets/icon.svg",
+                      "sizes":  "512x512",
+                      "type":  "image/svg+xml",
+                      "purpose":  "any"
+                  },
+                  {
+                      "src":  "./assets/icon-maskable.svg",
+                      "sizes":  "512x512",
+                      "type":  "image/svg+xml",
+                      "purpose":  "maskable"
+                  }
+              ],
+    "widgets":  [
+
+                ]
+}
